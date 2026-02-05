@@ -19,7 +19,7 @@ If you're looking for a compatible syntax-highlighting tool check out [tree-sitt
 
 # Relative resources
 
-Any `./` characters will be expanded to the resource[⁽¹⁾](#definitions) of the current document (irrelevant of the indentation/nesting).
+Any `./` characters will be expanded to the resource[⁽¹⁾](#-definitions) of the current document (irrelevant of the indentation/nesting).
 
 <table>
 <tr><td>📁 Input</td></tr>
@@ -47,7 +47,7 @@ function example:test/nested_file
 
 # Inline functions
 
-Create inline functions by adding indentation[⁽²⁾](#definitions) to code, subsequent to any function call.
+Create inline functions by adding indentation[⁽²⁾](#-definitions) to code, subsequent to any function call.
 
 > [!NOTE]
 > Vintage requires that the "parent" line ends with `function <resource>`, this implies that comments can be used to define functions without calling them at the same place.
