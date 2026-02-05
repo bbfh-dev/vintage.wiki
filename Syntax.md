@@ -4,13 +4,13 @@ If you're looking for a compatible syntax-highlighting tool check out [tree-sitt
 
 <!-- vim-markdown-toc GFM -->
 
-* [Definitions](#definitions)
+* [🔖 Definitions](#-definitions)
 * [Relative resources](#relative-resources)
 * [Inline functions](#inline-functions)
 
 <!-- vim-markdown-toc -->
 
-# Definitions
+# 🔖 Definitions
 
 1. **`Resource`** — A Minecraft resource path, e.g. `example:my/path/here`.
 2. **`Indentation`** — A repeating sequence of tab (`\t`) or space (` `) characters. Any number of space characters can be used for a single unit of indentation, but it must be consistent throughout the document.
