@@ -1,3 +1,3 @@
 # 📀 Vintage Wiki
 
-- [The CLI](./CLI.md)
+- [The CLI](./CLI)
