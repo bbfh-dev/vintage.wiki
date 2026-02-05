@@ -23,8 +23,6 @@
 # Usage
 
 ```
-vintage
-
 Minecraft data-driven vanilla data & resource pack development kit with minimum boilerplate and abstraction
 
 [?] Usage:
