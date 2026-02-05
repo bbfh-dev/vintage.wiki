@@ -5,23 +5,49 @@ If you're looking for a compatible syntax-highlighting tool check out [tree-sitt
 <!-- vim-markdown-toc GFM -->
 
 * [Definitions](#definitions)
-    * [Indentation](#indentation)
+* [Relative resources](#relative-resources)
 * [Inline functions](#inline-functions)
 
 <!-- vim-markdown-toc -->
 
 # Definitions
 
-## Indentation
+1. **`Resource`** — A Minecraft resource path, e.g. `example:my/path/here`.
+2. **`Indentation`** — A repeating sequence of tab (`\t`) or space (` `) characters. Any number of space characters can be used for a single unit of indentation, but it must be consistent throughout the document.
 
-A repeating sequence of tab (`\t`) or space (` `) characters.
-Any number of space characters can be used for a single unit of indentation, but it must be consistent throughout the document.
+---
 
-------------------
+# Relative resources
+
+Any `./` characters will be expanded to the resource[⁽¹⁾](#definitions) of the current document (irrelevant of the indentation/nesting).
+
+<table>
+<tr><td>📁 Input</td></tr>
+<tr><td>
+
+```mcfunction
+# File: data/example/function/test.mcfunction                          
+function ./nested_file
+```
+
+</td></tr>
+</table>
+
+<table>
+<tr><td>📦️ Output</td></tr>
+<tr><td>
+
+```mcfunction
+# File: data/example/function/test.mcfunction                          
+function example:test/nested_file
+```
+
+</td></tr>
+</table>
 
 # Inline functions
 
-Create inline functions by adding [indentation](##indentation) to code, subsequent to a function call.
+Create inline functions by adding indentation[⁽²⁾](#definitions) to code, subsequent to any function call.
 
 > [!NOTE]
 > Vintage requires that the "parent" line ends with `function <resource>`, this implies that comments can be used to define functions without calling them at the same place.
