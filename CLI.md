@@ -1,5 +1,3 @@
-# The CLI
-
 <!-- vim-markdown-toc GFM -->
 
 * [Installation](#installation)
@@ -9,19 +7,19 @@
 
 <!-- vim-markdown-toc -->
 
-## Installation
+# Installation
 
-### Method 1: Pre-built binaries
+## Method 1: Pre-built binaries
 
 1. Download the [latest release](https://github.com/bbfh-dev/vintage/releases/latest) for your OS and architecture.
 2. (Optionally) Make it discoverable in your `$PATH`.
 
-### Method 2: Install from source
+## Method 2: Install from source
 
 1. Install [Go](https://go.dev/) if you haven't already.
 2. Run `go install github.com/bbfh-dev/vintage@latest`
 
-## Usage
+# Usage
 
 Refer to `vintage --help` for usage information.
 
