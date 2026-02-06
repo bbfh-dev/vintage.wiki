@@ -56,8 +56,30 @@ It is used to generate `pack_format` and related fields inside of `pack.mcmeta` 
 
 Must be a `string`. This value will be used inside of the generated `.zip` file.
 
-It is recommended to use semver; **do not prepend "v", as it's going to be added automatically**
+It is recommended to use semver; **do not prepend "v", as it's going to be added automatically**.
 
 ## Dependencies
 
 Must be an array of objects.
+
+Dependencies match any referenced namespaces (`*` can be used to match any sequence of characters) and install [libraries](./Libraries) using the provided URLs.
+
+```jsonc
+{
+    // ...
+    "meta": {
+        // ...
+        "dependencies": [
+            {
+                "namespace": "bs.*",
+                "data_pack": "https://github.com/mcbookshelf/bookshelf/releases/download/v3.2.2/%[namespace]-1.21.11-v3.2.2.zip"
+            },
+            {
+                "namespace": "example",
+                "data_pack": "https://example.com/my_data_pack",
+                "resource_pack": "https://example.com/my_data_pack"
+            }
+        ]
+    }
+}
+```
