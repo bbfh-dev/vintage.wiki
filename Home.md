@@ -7,3 +7,4 @@ Vintage is a Minecraft data-driven vanilla data & resource pack development kit 
 - **Language**
     - [MCMeta generation](./MCMeta)
     - [Syntax](./Syntax)
+    - [Templates](./Templates)
