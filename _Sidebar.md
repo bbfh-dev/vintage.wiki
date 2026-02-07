@@ -1,9 +1,9 @@
-# Getting Started
+## 🎖️ Getting Started
 
 - [Introduction](./Home)
 - [CLI](./CLI)
 
-# Features
+## 🎀 Features
 
 - [MCFunction syntax](./Home)
 - [Variables](./Home)
