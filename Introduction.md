@@ -22,7 +22,7 @@ The `meta` field is available as a [variable](./Variables) in the project.
 {
     "pack": {
         // Your regular pack contents, pack_format and such should probably be ommited.
-    }
+    },
     "meta": {
         // Inclusive range
         "minecraft": {
