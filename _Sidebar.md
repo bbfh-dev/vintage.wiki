@@ -1,7 +1,6 @@
-- [Home](./Home)
-
 ## 📀 Getting Started
 
+- [Home](./Home)
 - [Introduction](./Home)
 - [CLI](./CLI)
 
