@@ -3,9 +3,17 @@
 - [Introduction](./Home)
 - [CLI](./CLI)
 
-## 🎀 Features
+## 📚️ Features
 
 - [MCFunction syntax](./Home)
 - [Variables](./Home)
 - [Templates](./Home)
 - [Libraries](./Home)
+
+## 🎁 Tutorials
+
+- *Empty*
+
+## 🎲 Extras
+
+- *Empty*
