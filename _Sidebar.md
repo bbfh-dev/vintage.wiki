@@ -16,4 +16,4 @@
 
 ## 🎲 Extras
 
-- *Empty*
+- [Philosophy](./Philosophy)
