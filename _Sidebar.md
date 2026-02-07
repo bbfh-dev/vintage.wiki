@@ -1,7 +1,7 @@
 ## 📀 Getting Started
 
 - [Home](./Home)
-- [Introduction](./Home)
+- [Introduction](./Introduction)
 - [CLI](./CLI)
 
 ## 📚️ Features
@@ -13,7 +13,7 @@
 
 ## 🎁 Tutorials
 
-- *Empty*
+- [Exploring examples](./Home)
 
 ## 🎲 Extras
 
