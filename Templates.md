@@ -30,6 +30,7 @@ Define a template by creating a `manifest.json` file inside of `templates/<your_
     * [Generator Manifest](#generator-manifest)
     * [Generator Iterators](#generator-iterators)
     * [Generator Definitions](#generator-definitions)
+    * [Generator Files](#generator-files)
 * [Inline Templates](#inline-templates)
     * [Inline Manifest](#inline-manifest)
     * [Inline Arguments](#inline-arguments)
@@ -39,7 +40,7 @@ Define a template by creating a `manifest.json` file inside of `templates/<your_
     * [Collector Manifest](#collector-manifest)
     * [Collector Patterns](#collector-patterns)
     * [Collector Program](#collector-program)
-    * [File generator](#file-generator)
+    * [File Generator](#file-generator)
 
 <!-- vim-markdown-toc -->
 
@@ -108,6 +109,10 @@ The contents of that file can contain any keys and values. Each key will be avai
 
 </td></tr>
 </table>
+
+## Generator Files
+
+...
 
 ______________________________________________________________________
 
@@ -343,6 +348,7 @@ Programs are arbitrary executables that collect from code. It must be an executa
 <tr><td>
 
 ```py
+# File: templates/my_template/collect.py
 # Example python script that would collect all used translation keys.
 import sys, json
 
@@ -354,12 +360,14 @@ for chunk in sys.stdin.buffer.read().split(b"\0"):
         key, value = extract_translation_keys(code) # TODO
         en_us[key] = value
 
-json.dump(en_us, sys.stdout)
+json.dump({"en_us": en_us}, sys.stdout)
 ```
 
 </td></tr>
 </table>
 
-## File generator
+## File Generator
 
-...
+There exist 2 types of file generators: [generated](#generator-files) & programatic.
+
+Programatic
