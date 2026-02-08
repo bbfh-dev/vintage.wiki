@@ -201,7 +201,35 @@ function ./_for_x
 
 ## Inline Program
 
-...
+Programs are arbitrary executables that generate code. It must be an executable file named `call` (any extension works).
+
+- [Positional arguments](#inline-arguments) are provided as command-line arguments.
+- Any nested lines can be read from `stdin`.
+- All generated code should be written into `stdout`.
+- Any errors can be written to `stderr`.
+- Return a non-zero exit code for Vintage to interrupt the build process.
+
+<table>
+<tr><td>🎯 Example</td></tr>
+<tr><td>
+
+```python
+#!/bin/python
+import sys
+
+if sys.argv[1] == "something wrong":
+    print("invalid input!", file=sys.stderr)
+    sys.exit(1)
+
+print(f"function {sys.argv[1]} with storage minecraft:example input")
+
+# Write nested lines without modification
+for line in sys.stdin:
+    print(line, end="")
+```
+
+</td></tr>
+</table>
 
 # Collector Templates
 
