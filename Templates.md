@@ -343,37 +343,18 @@ Programs are arbitrary executables that collect from code. It must be an executa
 <tr><td>
 
 ```py
-# Example python script that would collect
-# all used translation keys.
-import sys
-import json
+# Example python script that would collect all used translation keys.
+import sys, json
 
-resources = []
-buffer = bytearray()
+en_us = {}
 
-# Read from stdin in binary mode
-while True:
-    chunk = sys.stdin.buffer.read(4096)
-if not chunk:
-    break  # EOF
+for chunk in sys.stdin.buffer.read().split(b"\0"):
+    if chunk:
+        code = chunk.decode("utf-8", errors="replace")
+        key, value = extract_translation_keys(code) # TODO
+        en_us[key] = value
 
-buffer.extend(chunk)
-
-while True:
-    try:
-        null_index = buffer.index(0x00)
-    except ValueError:
-        break  # no complete file yet
-
-# Extract one file
-data = buffer[:null_index]
-del buffer[:null_index + 1]
-
-text = data.decode("utf-8", errors="replace")
-resources.append(extract_translation_keys(text))
-
-# Write result to stdout
-json.dump({"resources": resources}, sys.stdout)
+json.dump(en_us, sys.stdout)
 ```
 
 </td></tr>
