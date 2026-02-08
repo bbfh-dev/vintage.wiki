@@ -7,9 +7,9 @@
 ## 📚️ Features
 
 - [MCFunction syntax](./MCFunction_syntax)
-- [Variables](./Home)
-- [Templates](./Home)
-- [Libraries](./Home)
+- [Variables](./Variables)
+- [Templates](./Templates)
+- [Libraries](./Libraries)
 
 ## 🎁 Tutorials
 
