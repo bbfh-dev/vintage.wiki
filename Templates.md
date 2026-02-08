@@ -154,10 +154,10 @@ Snippets replace the template invocation with the specified code by creating a `
 ```mcfunction
 # File: templates/my_template/snippet.mcfunction
 scoreboard players set #%[name] %[objective] 0
-function ./_for_each_%[name]
+function ./_for_%[name]
     %[...]
     scoreboard players add #%[name] %[objective] 1
-    execute if score #%[name] %[objective] matches %[range] run function ./_for_each_%[name]
+    execute if score #%[name] %[objective] matches %[range] run function ./_for_%[name]
 ```
 
 </td></tr>
@@ -168,7 +168,7 @@ function ./_for_each_%[name]
 <tr><td>
 
 ```mcfunction
-# File: data/example/function/test.mcfunction
+# File: data/example/function/test.mcfunction                          
 #~>for x my.tmp ..5
     #~>for y my.tmp ..10
         say 123
@@ -185,15 +185,15 @@ function ./_for_each_%[name]
 ```mcfunction
 # File: data/example/function/test.mcfunction
 scoreboard players set #x my.tmp 0
-function ./_for_each_x
+function ./_for_x
     scoreboard players set #y my.tmp 0
-    function ./_for_each_y
+    function ./_for_y
         say 123
         say "abc"
         scoreboard players add #y my.tmp 1
-        execute if score #y my.tmp matches ..10 run function ./_for_each_y
+        execute if score #y my.tmp matches ..10 run function ./_for_y
     scoreboard players add #x my.tmp 1
-    execute if score #x my.tmp matches ..5 run function ./_for_each_x
+    execute if score #x my.tmp matches ..5 run function ./_for_x
 ```
 
 </td></tr>
