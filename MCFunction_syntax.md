@@ -7,6 +7,7 @@ If you're looking for a compatible syntax-highlighting tool check out [tree-sitt
 * [🔖 Definitions](#-definitions)
 * [Relative resources](#relative-resources)
 * [Inline functions](#inline-functions)
+* [Template invocations](#template-invocations)
 
 <!-- vim-markdown-toc -->
 
@@ -113,3 +114,21 @@ kill @s
 > # File: data/example/function/create/this/but/dont/call/here.mcfunction
 > say 123
 > ```
+
+# Template invocations
+
+[Inline templates](./Templates#inline-templates) can be called by using `#~><name> <args?...>` syntax.
+
+<table>
+<tr><td>🎯 Example</td></tr>
+<tr><td>
+
+```mcfunction
+#~>for @s tmp ..5
+    say 123
+
+# This will call template "for" with arguments ["@s", "tmp", "..5"] and nested line ["say 123"].
+```
+
+</td></tr>
+</table>
