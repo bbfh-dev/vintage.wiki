@@ -105,6 +105,8 @@ The contents of that file can contain any keys and values. Each key will be avai
 </td></tr>
 </table>
 
+______________________________________________________________________
+
 # Inline Templates
 
 Inline templates are used to [extend MCFunction syntax](./MCFunction_syntax#template-invocations) with custom contents/logic/side-effects.
@@ -277,6 +279,8 @@ function example:path with storage minecraft:example input
 
 </td></tr>
 </table>
+
+______________________________________________________________________
 
 # Collector Templates
 
