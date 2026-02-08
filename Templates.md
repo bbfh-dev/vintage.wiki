@@ -36,6 +36,10 @@ Define a template by creating a `manifest.json` file inside of `templates/<your_
     * [Inline Snippets](#inline-snippets)
     * [Inline Program](#inline-program)
 * [Collector Templates](#collector-templates)
+    * [Collector Manifest](#collector-manifest)
+    * [Collector Patterns](#collector-patterns)
+    * [Collector Program](#collector-program)
+    * [File generator](#file-generator)
 
 <!-- vim-markdown-toc -->
 
@@ -283,5 +287,98 @@ function example:path with storage minecraft:example input
 ______________________________________________________________________
 
 # Collector Templates
+
+As the name suggests, they collect information from specific files and then generate files based on the collected data.
+
+The template must define a [collector program](#collector-program) and [file generators](#file-generator).
+
+## Collector Manifest
+
+Use `collector` type with a required [`patterns` field](#collector-patterns).
+
+<table>
+<tr><td>🎯 Example</td></tr>
+<tr><td>
+
+```jsonc
+// File: templates/my_template/manifest.json
+{                                                                      
+    "$schema": "https://bbfh.me/vintage/template_manifest_schema.json",
+    "type": "collector",
+    "patterns": [
+        {
+            // match any namespace
+            "namespace": "*",
+            // match all mcfunction files
+            "path": "*.mcfunction"
+        }
+    ]
+}
+```
+
+</td></tr>
+</table>
+
+## Collector Patterns
+
+An array of objects matching output files when they are generated. Must have `namespace` & `path` fields, `*` can be used to match any sequence of characters.
+
+Use the example from [collector manifest](#collector-manifest).
+
+## Collector Program
+
+Programs are arbitrary executables that collect from code. It must be an executable file named `collect` (any extension works).
+
+- **The collector executable is only called once per project build.**
+  - Use local variables in your language of choice to store all collected data.
+- All incoming files can be read from `stdin`.
+  - Each file ends with a null character `\0`.
+  - `EOF` indicates that there are no more files to collect.
+- Any errors can be written to `stderr`.
+- Return a non-zero exit code for Vintage to interrupt the build process.
+- Once all files are collected, a JSON file must be written to `stdout` with data that will be passed along to [file generators](#file-generator).
+
+<table>
+<tr><td>🎯 Example</td></tr>
+<tr><td>
+
+```py
+# Example python script that would collect
+# all used translation keys.
+import sys
+import json
+
+resources = []
+buffer = bytearray()
+
+# Read from stdin in binary mode
+while True:
+    chunk = sys.stdin.buffer.read(4096)
+if not chunk:
+    break  # EOF
+
+buffer.extend(chunk)
+
+while True:
+    try:
+        null_index = buffer.index(0x00)
+    except ValueError:
+        break  # no complete file yet
+
+# Extract one file
+data = buffer[:null_index]
+del buffer[:null_index + 1]
+
+text = data.decode("utf-8", errors="replace")
+resources.append(extract_translation_keys(text))
+
+# Write result to stdout
+json.dump({"resources": resources}, sys.stdout)
+```
+
+</td></tr>
+</table>
+
+## File generator
 
 ...
