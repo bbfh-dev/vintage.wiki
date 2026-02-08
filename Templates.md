@@ -210,22 +210,69 @@ Programs are arbitrary executables that generate code. It must be an executable 
 - Return a non-zero exit code for Vintage to interrupt the build process.
 
 <table>
-<tr><td>🎯 Example</td></tr>
+<tr><td>📁 Input (1/3)</td></tr>
+<tr><td>
+
+```jsonc
+// File: templates/my_template/manifest.json
+{                                                                      
+    "$schema": "https://bbfh.me/vintage/template_manifest_schema.json",
+    "type": "inline",
+    "arguments": [
+        "resource"
+    ]
+}
+```
+
+</td></tr>
+</table>
+
+<table>
+<tr><td>📁 Input (2/3)</td></tr>
 <tr><td>
 
 ```python
 #!/bin/python
+# File: templates/my_template/call.py
 import sys
 
-if sys.argv[1] == "something wrong":
+resource_arg = sys.argv[1]
+
+if resource_arg == "something wrong":
     print("invalid input!", file=sys.stderr)
     sys.exit(1)
 
-print(f"function {sys.argv[1]} with storage minecraft:example input")
+print(f"function {resource_arg} with storage minecraft:example input")
 
 # Write nested lines without modification
 for line in sys.stdin:
     print(line, end="")
+```
+
+</td></tr>
+</table>
+
+<table>
+<tr><td>📁 Input (3/3)</td></tr>
+<tr><td>
+
+```mcfunction
+# File: data/example/function/test.mcfunction
+#~>my_template example:path
+    say 123
+```
+
+</td></tr>
+</table>
+
+<table>
+<tr><td>📦️ Output</td></tr>
+<tr><td>
+
+```mcfunction
+# File: data/example/function/test.mcfunction
+function example:path with storage minecraft:example input
+    say 123
 ```
 
 </td></tr>
