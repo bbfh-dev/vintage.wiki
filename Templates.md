@@ -168,7 +168,7 @@ function ./_for_%[name]
 <tr><td>
 
 ```mcfunction
-# File: data/example/function/test.mcfunction                          
+# File: data/example/function/test.mcfunction                        
 #~>for x my.tmp ..5
     #~>for y my.tmp ..10
         say 123
