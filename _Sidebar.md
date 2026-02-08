@@ -13,7 +13,7 @@
 
 ## 🎁 Tutorials
 
-- [Exploring examples](./Tutorials/Exploring_examples)
+- [Exploring examples](./Exploring_examples)
 
 ## 🎲 Extras
 
