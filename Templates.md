@@ -311,12 +311,8 @@ Use `collector` type with a required [`patterns` field](#collector-patterns).
     "$schema": "https://bbfh.me/vintage/template_manifest_schema.json",
     "type": "collector",
     "patterns": [
-        {
-            // match any namespace
-            "namespace": "*",
-            // match all mcfunction files
-            "path": "*.mcfunction"
-        }
+        // match all mcfunction files
+        "**/*.mcfunction"
     ]
 }
 ```
@@ -326,7 +322,7 @@ Use `collector` type with a required [`patterns` field](#collector-patterns).
 
 ## Collector Patterns
 
-An array of objects matching output files when they are generated. Must have `namespace` & `path` fields, `*` can be used to match any sequence of characters.
+An array of [glob patterns](<https://en.wikipedia.org/wiki/Glob_(programming)>) matching output files when they are generated.
 
 Use the example from [collector manifest](#collector-manifest).
 
@@ -394,8 +390,8 @@ cat # Simply write the collected data into the file
 <tr><td>📦️ Output</td></tr>
 <tr><td>
 
-```json
-# File: assets/minecraft/lang/en_us.json
+```jsonc
+// File: assets/minecraft/lang/en_us.json
 {
     "key1.example": "Hello World!"
 }
