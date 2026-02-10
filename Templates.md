@@ -370,4 +370,36 @@ json.dump({"en_us": en_us}, sys.stdout)
 
 There exist 2 types of file generators: [generated](#generator-files) & programatic.
 
-Programatic
+Programatic generators are arbitrary executables that generate code. It must be an executable file with the name of output file with an executable extension (e.g. `en_us.json.py`).
+
+- Collected data should be read until `EOF` from `stdin`.
+- Any errors can be written to `stderr`.
+- Return a non-zero exit code for Vintage to interrupt the build process.
+- Write the output file contents into `stdout`.
+
+<table>
+<tr><td>📁 Input</td></tr>
+<tr><td>
+
+```bash
+#!/bin/bash
+# File: templates/my_template/assets/minecraft/lang/en_us.json.sh
+cat # Simply write the collected data into the file
+```
+
+</td></tr>
+</table>
+
+<table>
+<tr><td>📦️ Output</td></tr>
+<tr><td>
+
+```json
+# File: assets/minecraft/lang/en_us.json
+{
+    "key1.example": "Hello World!"
+}
+```
+
+</td></tr>
+</table>
