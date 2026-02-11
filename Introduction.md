@@ -49,4 +49,24 @@ It is used to determine when and how to fill the `pack_format`, `supported_forma
 
 Vintage hardcodes the pack versions, which means that it will always be behind new Minecraft releases.
 
-To mitigate that, append `-custom` to the version followed by the desired pack format (e.g. `"minecraft": "26.1-custom 123.4"`).
+To mitigate that, you are able to define custom versions:
+
+<table>
+<tr><td>🎯 Example</td></tr>
+<tr><td>
+
+```jsonc
+{
+    "minecraft": {
+        "data_format": 123.4,
+        "resources_format": 102.1,
+        // ! This field is optional.
+        // It enables Vintage to check if this version
+        // is now officially supported.
+        "label": "27.1"
+    }
+}
+```
+
+</td></tr>
+</table>
