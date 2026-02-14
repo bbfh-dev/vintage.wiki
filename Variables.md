@@ -8,10 +8,6 @@ The format is `%[<query>]`, where `<query>` must either be a [GJSON query](https
 
 The value of variable must be a `string`, with the exception of [special case](#special-case).
 
-# Accessing pack.mcmeta
-
-Even outside of [templates](./Templates), both the `pack` & `meta` objects of `pack.mcmeta` are available globablly (e.g. `%[meta.version]` would output `1.0.0`, assuming it's set to that value).
-
 # Special case
 
 In JSON files, if a value is `"%[<key>]"` (with no additional leading or following text), then it can be expanded into any value.
