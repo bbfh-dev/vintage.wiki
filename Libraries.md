@@ -78,4 +78,4 @@ Once a library has been added, Vintage will modify this file to list the install
 If a namespace is no longer referenced, Vintage will append `.disabled` to the file name to prevent it from being merged into the output.
 
 > [!NOTE]
-> `--delete-unused-libs` can be used to automatically delete all `*.disabled` libraries.
+> `--delete-unused-libs` can be used to delete the files instead.
