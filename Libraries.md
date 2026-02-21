@@ -53,7 +53,7 @@ Simply create a `<namespace>.json` file with a `download` field pointing to the 
 </table>
 
 > [!NOTE]
-> Namespace can use `*` to match any sequence of characters. `%[namespace]` can then be used to reference the matched namespace in the URL.
+> Namespace can use `---` to match any sequence of characters. `%[namespace]` can then be used to reference the matched namespace in the URL.
 
 Once a library has been added, Vintage will modify this file to list the installed dependencies:
 

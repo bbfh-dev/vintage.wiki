@@ -32,27 +32,24 @@ Vintage CLI is the official way to build and manage Vintage projects.
 <tr><td>
 
 ```
-Minecraft data-driven vanilla data & resource pack
-development kit with minimum boilerplate and abstraction
+Minecraft data-driven vanilla data & resource pack development kit with minimum boilerplate and abstraction.
 
 [?] Usage:
-    vintage [options...] <work-dir?>
+    vintage [options...]
 
 [>] Commands:
     init
         # Initialize a new Vintage project
+    build
+        # Build the data & resource packs
 
 [#] Options:
     --help
         # Print this help message and exit
-    --output, -o <string> (default: ./build)
-        # Output directory relative to the pack working dir
-    --zip, -z
-        # Export data & resource packs as .zip files
+    --version
+        # Print program version and exit
     --debug, -d
         # Print verbose debug information
-    --force, -f
-        # Force build even if the project was cached
 ```
 
 </td></tr>
@@ -63,7 +60,7 @@ development kit with minimum boilerplate and abstraction
 <tr><td>
 
 ```bash
-$ vintage -o /tmp/vintage-build --zip --debug ./examples/01_basic
+$ vintage build -o /tmp/vintage-build --zip --debug ./examples/01_basic
 ```
 
 </td></tr>
