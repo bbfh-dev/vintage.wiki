@@ -43,7 +43,8 @@ Simply create a `<namespace>.json` file with a `download` field pointing to the 
 <tr><td>🎯 Example</td></tr>
 <tr><td>
 
-```json
+```jsonc
+// libs/data_packs/bs.---.json
 {
     "download": "https://github.com/mcbookshelf/bookshelf/releases/download/v3.2.2/%[namespace]-1.21.11-v3.2.2.zip"
 }
