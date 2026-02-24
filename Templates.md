@@ -41,6 +41,9 @@ Define a template by creating a `manifest.json` file inside of `templates/<your_
     * [Collector Patterns](#collector-patterns)
     * [Collector Program](#collector-program)
     * [File Generator](#file-generator)
+* [Custom Templates](#custom-templates)
+    * [Custom Manifest](#custom-manifest)
+    * [Custom Program](#custom-program)
 
 <!-- vim-markdown-toc -->
 
@@ -395,6 +398,56 @@ cat # Simply write the collected data into the file
 {
     "key1.example": "Hello World!"
 }
+```
+
+</td></tr>
+</table>
+
+______________________________________________________________________
+
+# Custom Templates
+
+Simply runs a custom binary after all codegen, right before managing libraries and zipping the result.
+
+The template must define a [custom program](#custom-program).
+
+## Custom Manifest
+
+Use `custom` type.
+
+<table>
+<tr><td>🎯 Example</td></tr>
+<tr><td>
+
+```jsonc
+// File: templates/my_template/manifest.json
+{                                                                      
+    "$schema": "https://bbfh.me/vintage/template_manifest_schema.json",
+    "type": "custom"
+}
+```
+
+</td></tr>
+</table>
+
+## Custom Program
+
+Programs are arbitrary executables that generate code. It must be an executable file named `call` (any extension works).
+
+- The first argument is the absolute path to build directory (i.e. `--output`).
+- Return a non-zero exit code for Vintage to interrupt the build process.
+
+<table>
+<tr><td>🎯 Example</td></tr>
+<tr><td>
+
+```sh
+# File: templates/my_template/call.py
+#!/bin/bash
+
+# Custom templates are always run after the code has finished generating.
+# You can freely read/write to the build directory, which you can access from the first argument ($1 for bash).
+printf "Build directory is $1!"
 ```
 
 </td></tr>
