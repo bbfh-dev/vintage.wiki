@@ -12,6 +12,8 @@ The value of variable must be a `string`, with the exception of [special case](#
 
 In JSON files, if a value is `"%[<key>]"` (with no additional leading or following text), then it can be expanded into any value.
 
+If the key ends with a question mark `?`, then it will remove the key in the case that is isn't defined.
+
 <table>
 <tr><td>📁 Input (Definition file)</td></tr>
 <tr><td>
@@ -35,7 +37,8 @@ In JSON files, if a value is `"%[<key>]"` (with no additional leading or followi
 
 ```json
 {                                                 
-    "example": "%[key2]"
+    "example": "%[key2]",
+    "may_be_removed": "%[because_it_is_optional?]"
 }
 ```
 
